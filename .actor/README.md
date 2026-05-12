@@ -14,8 +14,8 @@ This actor scrapes Flashscore league standings pages and returns one structured 
 |-------|------|---------|-------|
 | `source_url` | string | `"https://www.flashscore.com/football/england/premier-league/standings/"` | The input URL used |
 | `sport_name` | string | `"football"` / `"basketball"` | Auto-detected from URL path |
-| `country_name` | string | `"England"` | Title-cased from URL path |
-| `league_name` | string | `"Premier League"` | Title-cased from URL path |
+| `country_name` | string | `"England"` | Each word of URL slug capitalised (e.g. `"england"` → `"England"`, `"usa"` → `"Usa"`) |
+| `league_name` | string | `"Premier League"` | Each word of URL slug capitalised (e.g. `"premier-league"` → `"Premier League"`, `"nba"` → `"Nba"`) |
 | `tournament_id` | string | `"KKay4EE8"` | Flashscore internal tournament ID |
 | `stage_id` | string | `"OEEq9Yvp"` | Flashscore internal season/stage ID |
 | `season` | string | `"2024/2025"` / `""` | Season label; empty for current-season URLs |
@@ -212,7 +212,7 @@ This actor is priced at **$1 per 1,000 results (Pay-Per-Result)**. One result eq
 | League | Teams | Items per run |
 |--------|-------|---------------|
 | English Premier League | 20 teams | ~20 items |
-| NBA (all conferences) | 30 teams | ~60 items (conference + division rows) |
+| NBA (all conferences) | 30 teams | ~60 items (teams appear once per conference group and once per division group) |
 | 5 leagues in one run | 20 teams each | ~100 items |
 
 No proxy costs are added on top — the actor fetches directly from Flashscore without residential or datacenter proxies.
@@ -235,6 +235,10 @@ If you need match-level statistics, see the related actors section below.
 ### Does this actor support historical seasons?
 
 Yes. Flashscore encodes season information in the URL's stageId segment. To access a historical season, navigate to that season on Flashscore, copy the URL (which will contain a stageId like `OEEq9Yvp` between the league name and `/standings/`), and provide it in `startUrls`. The actor extracts and outputs the `stage_id` and `season` fields so you can identify which season each item belongs to.
+
+### Why is the `season` field empty for some items?
+
+Current-season URLs (e.g. `.../premier-league/standings/`) do not include a year suffix in the URL path, so the `season` field is an empty string `""`. Historical season URLs include a year slug (e.g. `.../premier-league-24-25/standings/`) from which the actor derives a label like `"2024/2025"`. To get a populated `season` field, use a historical season URL from the Flashscore interface.
 
 ### Can I run football and basketball URLs in the same job?
 

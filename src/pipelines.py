@@ -11,7 +11,7 @@ class NullStripPipeline:
     Priority: 50 (runs before Apify's internal push pipeline).
     """
 
-    def process_item(self, item):
+    def process_item(self, item, spider):
         """Remove None values from item dict."""
         return {k: v for k, v in item.items() if v is not None}
 
@@ -34,7 +34,7 @@ class MaxItemsPipeline:
         max_items = crawler.settings.getint('CLOSESPIDER_ITEMCOUNT', 0) or None
         return cls(max_items)
 
-    def process_item(self, item):
+    def process_item(self, item, spider):
         if self._max_items is None:
             return item
         self._count += 1
