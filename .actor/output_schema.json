@@ -1,0 +1,28 @@
+{
+	"actorOutputSchemaVersion": 1,
+	"fields": {
+		"source_url": { "type": "string" },
+		"sport_name": { "type": "string" },
+		"country_name": { "type": "string" },
+		"league_name": { "type": "string" },
+		"tournament_id": { "type": "string" },
+		"stage_id": { "type": "string" },
+		"season": { "type": "string" },
+		"group_name": { "type": "string" },
+		"standing_position": { "type": "integer" },
+		"team_name": { "type": "string" },
+		"team_id": { "type": "string" },
+		"team_slug": { "type": "string" },
+		"team_logo_url": { "type": "string" },
+		"matches_played": { "type": "integer" },
+		"wins": { "type": "integer" },
+		"draws": { "type": "integer" },
+		"losses": { "type": "integer" },
+		"goals_for": { "type": "integer" },
+		"goals_against": { "type": "integer" },
+		"goal_difference": { "type": "integer" },
+		"points_for": { "type": "integer" },
+		"points_against": { "type": "integer" },
+		"points": { "type": "integer" }
+	}
+}

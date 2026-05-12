@@ -1,0 +1,21 @@
+{
+	"actorSpecification": 1,
+	"name": "flashscore-team-stats",
+	"title": "Flashscore: Team Season Statistics",
+	"description": "Extract aggregated team season statistics from Flashscore standings pages. Supports football and basketball leagues across all countries.",
+	"version": "1.0",
+	"buildTag": "latest",
+	"meta": {
+		"templateId": "python-scrapy",
+		"generatedBy": "Extractify"
+	},
+	"readme": "./README.md",
+	"changelog": "./CHANGELOG.md",
+	"input": "./input_schema.json",
+	"storages": {
+		"dataset": "./dataset_schema.json"
+	},
+	"output": "./output_schema.json",
+	"dockerfile": "../Dockerfile",
+	"environmentVariables": {}
+}

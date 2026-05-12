@@ -1,0 +1,22 @@
+{
+	"title": "Flashscore Team Season Statistics — Input",
+	"description": "Configure which Flashscore standings pages to scrape. Supports football and basketball leagues. Sport is auto-detected from the URL.",
+	"type": "object",
+	"schemaVersion": 1,
+	"properties": {
+		"startUrls": {
+			"title": "Standings URLs",
+			"type": "array",
+			"description": "Flashscore league standings page URLs. Accepts both current season and historical season URLs. Examples: https://www.flashscore.com/football/england/premier-league/standings/ or https://www.flashscore.com/basketball/usa/nba/standings/. Each URL must contain '/standings/' in the path.",
+			"editor": "requestListSources"
+		},
+		"maxItems": {
+			"title": "Maximum items",
+			"type": "integer",
+			"description": "Global cap on total output items across all input URLs combined. Leave empty for unlimited. Useful for testing.",
+			"minimum": 1,
+			"editor": "number"
+		}
+	},
+	"required": ["startUrls"]
+}
