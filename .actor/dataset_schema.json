@@ -1,0 +1,129 @@
+{
+	"actorSpecification": 1,
+	"fields": {
+		"source_url": {
+			"type": "string",
+			"format": "uri",
+			"description": "The input Flashscore standings URL that triggered this item."
+		},
+		"sport_name": {
+			"type": "string",
+			"description": "Sport name auto-detected from the URL path. Values: 'football', 'basketball', etc."
+		},
+		"country_name": {
+			"type": "string",
+			"description": "Country name parsed from the standings URL path segment (title-cased)."
+		},
+		"league_name": {
+			"type": "string",
+			"description": "Human-readable league or tournament name parsed from the URL slug (title-cased)."
+		},
+		"tournament_id": {
+			"type": "string",
+			"description": "Flashscore internal tournament identifier extracted from the standings page."
+		},
+		"stage_id": {
+			"type": "string",
+			"description": "Flashscore internal stage or season identifier extracted from the standings page URL."
+		},
+		"season": {
+			"type": "string",
+			"description": "Season label in format YYYY/YYYY (e.g., '2025/2026'). May be empty if not parseable from URL."
+		},
+		"group_name": {
+			"type": "string",
+			"nullable": true,
+			"description": "Division, conference, or group name from the standings feed. Absent for single-group competitions."
+		},
+		"standing_position": {
+			"type": "integer",
+			"description": "Team's position or rank in the standings table."
+		},
+		"team_name": {
+			"type": "string",
+			"description": "Team display name."
+		},
+		"team_id": {
+			"type": "string",
+			"description": "Flashscore internal team identifier."
+		},
+		"team_slug": {
+			"type": "string",
+			"description": "Team URL slug from the feed. Empty string if not available."
+		},
+		"team_logo_url": {
+			"type": "string",
+			"format": "uri",
+			"description": "URL to the team's logo image. Empty string if not found in the feed."
+		},
+		"matches_played": {
+			"type": "integer",
+			"description": "Number of matches/games played by the team in this season."
+		},
+		"wins": {
+			"type": "integer",
+			"description": "Total number of wins across all match types."
+		},
+		"draws": {
+			"type": "integer",
+			"nullable": true,
+			"description": "Number of drawn matches. Football only; absent for basketball."
+		},
+		"losses": {
+			"type": "integer",
+			"description": "Total number of losses."
+		},
+		"goals_for": {
+			"type": "integer",
+			"nullable": true,
+			"description": "Total goals scored. Football only; absent for basketball."
+		},
+		"goals_against": {
+			"type": "integer",
+			"nullable": true,
+			"description": "Total goals conceded. Football only; absent for basketball."
+		},
+		"goal_difference": {
+			"type": "integer",
+			"nullable": true,
+			"description": "Goals for minus goals against. Football only; absent for basketball."
+		},
+		"points_for": {
+			"type": "integer",
+			"nullable": true,
+			"description": "Total points scored. Basketball only; absent for football."
+		},
+		"points_against": {
+			"type": "integer",
+			"nullable": true,
+			"description": "Total points conceded. Basketball only; absent for football."
+		},
+		"points": {
+			"type": "integer",
+			"description": "Total league points accumulated (3 for win in football, 2 for win in basketball, etc.)."
+		}
+	},
+	"views": {
+		"overview": {
+			"title": "Team Season Statistics",
+			"description": "Overview of teams and their season-level statistics from Flashscore standings.",
+			"display": {
+				"component": "table",
+				"properties": {
+					"standing_position": { "label": "Position" },
+					"team_name": { "label": "Team" },
+					"matches_played": { "label": "Played" },
+					"wins": { "label": "W" },
+					"draws": { "label": "D" },
+					"losses": { "label": "L" },
+					"goals_for": { "label": "GF" },
+					"goals_against": { "label": "GA" },
+					"points": { "label": "Points" },
+					"sport_name": { "label": "Sport" },
+					"country_name": { "label": "Country" },
+					"league_name": { "label": "League" }
+				}
+			}
+		}
+	}
+}
