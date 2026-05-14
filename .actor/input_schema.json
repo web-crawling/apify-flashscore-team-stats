@@ -10,8 +10,8 @@
 			"description": "Flashscore league standings page URLs. Accepts both current season and historical season URLs. Examples: https://www.flashscore.com/football/england/premier-league/standings/ or https://www.flashscore.com/basketball/usa/nba/standings/. Each URL must contain '/standings/' in the path.",
 			"editor": "requestListSources",
 			"prefill": [
-				"https://www.flashscore.com/football/england/premier-league/standings/",
-				"https://www.flashscore.com/basketball/usa/nba/standings/"
+				{ "url": "https://www.flashscore.com/football/england/premier-league/standings/" },
+				{ "url": "https://www.flashscore.com/basketball/usa/nba/standings/" }
 			],
 			"minItems": 1
 		},
